@@ -63,7 +63,7 @@ if [ "$TARGET" = windows ]; then
   build_piweb windows pi-web.exe
   echo "== 起動スクリプト・設定・README"
   cp "$HERE"/kit/windows/{pi.cmd,piweb.cmd,pi.sh,piweb.sh,agent-dir.sh,README.md} "$K/"
-  cp "$HERE"/kit/defaults/*.json "$K/defaults/"
+  cp -R "$HERE"/kit/defaults/. "$K/defaults/"
   (cd "$OUT" && rm -f pi-kit-local-windows.zip && zip -qr pi-kit-local-windows.zip pi-kit-local \
      && sha256sum pi-kit-local-windows.zip | tee pi-kit-local-windows.zip.sha256)
 else
@@ -76,7 +76,7 @@ else
   build_piweb linux pi-web
   echo "== 起動スクリプト・設定・README"
   cp "$HERE"/kit/linux/{pi.sh,piweb.sh,agent-dir.sh,README.md} "$K/"
-  cp "$HERE"/kit/defaults/*.json "$K/defaults/"
+  cp -R "$HERE"/kit/defaults/. "$K/defaults/"
   (cd "$OUT" && rm -f pi-kit-local-linux.tar.gz && tar -czf pi-kit-local-linux.tar.gz pi-kit-local \
      && sha256sum pi-kit-local-linux.tar.gz | tee pi-kit-local-linux.tar.gz.sha256)
 fi

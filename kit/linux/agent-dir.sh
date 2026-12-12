@@ -7,4 +7,7 @@ if [ -d "$KIT/agent" ]; then   # 旧版（一式の agent/ を置き場にして
   cp -Rn "$KIT/agent/." "$AGENT/" 2>/dev/null
   mv "$KIT/agent" "$KIT/agent.migrated" && echo "pi-kit: 設定と会話の記録を $AGENT に移した（元は agent.migrated）" >&2
 fi
-for f in "$KIT"/defaults/*.json; do [ -e "$AGENT/${f##*/}" ] || cp "$f" "$AGENT/"; done
+# 下のフォルダ（extensions/subagent、agents）も含め、無いファイルだけ写す
+(cd "$KIT/defaults" && find . -type f) | while read -r f; do
+  [ -e "$AGENT/$f" ] || { mkdir -p "$(dirname "$AGENT/$f")" && cp "$KIT/defaults/$f" "$AGENT/$f"; }
+done
