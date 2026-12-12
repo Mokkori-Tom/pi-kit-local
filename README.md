@@ -2,7 +2,7 @@
 
 ローカル LLM（llama.cpp など）で使う、**ゆるくて軽くて Web UI つき**のコーディングエージェント一式です。
 [Pi](https://github.com/earendil-works/pi)（pi-coding-agent）と、その Web UI の [pi-web](https://github.com/khangkontum/pi-web) を、
-設定ごとひとつのフォルダにまとめます。展開して起動スクリプトを実行するだけで使え、各自のホームには何も書きません。
+設定ごとひとつのフォルダにまとめます。展開して起動スクリプトを実行するだけで使えます。設定は Pi の既定の場所（`~/.pi/agent`）に置くので、Pi のヘルプに書いてあるとおりに動きます。
 
 このリポジトリにあるのは**作り方（レシピ）だけ**です。`build-kit.sh` で一式を作ります（30 秒ほど）。
 
@@ -33,7 +33,7 @@ git clone https://github.com/Mokkori-Tom/pi-kit-local.git && cd pi-kit-local
 
 ### 最初に一度だけ：接続先を書く
 
-一式の中の `agent/models.json` の 2 か所を直します。
+一式の中の `defaults/models.json` の 2 か所を直します。初めて起動したときに `~/.pi/agent/`（Windows は `%USERPROFILE%\.pi\agent\`）へ写されます（同じ名前のファイルがあれば写しません）。起動した後に直すなら、写された先の `models.json` を直します。
 
 ```json
 {"providers": {"local": {
@@ -74,7 +74,7 @@ MSYS2 に慣れていれば、`/c/tools/pi-kit-local/piweb.sh` のように sh �
 
 `~/pi-kit-local/piweb.sh`（ブラウザ）、`~/pi-kit-local/pi.sh`（端末）を作業フォルダから実行します。
 
-会話の記録は一式の `agent/sessions` に残り、ブラウザと端末で同じ会話を行き来できます。
+会話の記録は `~/.pi/agent/sessions` に残り、ブラウザと端末で同じ会話を行き来できます。
 
 ## 注意
 
@@ -91,7 +91,7 @@ MSYS2 に慣れていれば、`/c/tools/pi-kit-local/piweb.sh` のように sh �
   - `-pi-arg`（何度でも指定できる）を足し、`-pi-bin node.exe -pi-arg cli.js` で Pi を起動できるようにした。
   - 画面の依存部品の版を `web/package-lock.json` で固定（元は bun 用のロックだけ）。
 - **起動スクリプト（Windows）：** 入口の `.cmd` は、同梱の bash で `.sh` を走らせるだけです。cmd は `.cmd` を OEM のコードページで読むので、英数字だけで書いています。パスは bash の組み込みの `pwd -W` で `C:/...` の形にして渡します（MinGit には `cygpath` がありません）。MinGit を PATH の先頭に置くのは `node.exe`・`pi-web.exe` に渡す分だけにして、MSYS2 から使ったときに 2 つの msys ランタイムが混ざらないようにしています。
-- **設定を一式に閉じ込める：** `PI_CODING_AGENT_DIR` を一式の `agent/` に向けます。
+- **設定は Pi の既定の場所：** `PI_CODING_AGENT_DIR` は変えず、`~/.pi/agent` を使います（以前は一式の `agent/` に向けていましたが、Pi のヘルプはどこも `~/.pi/agent` で書いてあるため、ヘルプを読んだエージェントが別の場所の AGENTS.md や設定を直してしまいました）。置き場に無い設定ファイルだけ `defaults/` から写します（`agent-dir.sh`）。旧版の一式の `agent/` があれば、初回の起動で中身を写して `agent.migrated` に名前を変えます。
 
 ## 版を上げるとき
 

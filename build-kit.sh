@@ -27,7 +27,7 @@ PIWEB_BASE=v0.4.2               # この上に pi-web-windows.patch を当てる
 HERE=$(cd "$(dirname "$0")" && pwd)
 OUT=$(realpath -m "${2:-$HERE/build}")
 W=$OUT/work-$TARGET; K=$OUT/pi-kit-local
-rm -rf "$W" "$K"; mkdir -p "$W" "$K/web" "$K/agent"
+rm -rf "$W" "$K"; mkdir -p "$W" "$K/web" "$K/defaults"
 
 build_piweb() {   # $1 = GOOS, $2 = 出力ファイル名
   echo "== pi-web $PIWEB_BASE + pi-web-windows.patch（画面を埋め込んで $1 向けにビルド）"
@@ -62,8 +62,8 @@ if [ "$TARGET" = windows ]; then
 
   build_piweb windows pi-web.exe
   echo "== 起動スクリプト・設定・README"
-  cp "$HERE"/kit/windows/{pi.cmd,piweb.cmd,pi.sh,piweb.sh,README.md} "$K/"
-  cp "$HERE"/kit/agent/*.json "$K/agent/"
+  cp "$HERE"/kit/windows/{pi.cmd,piweb.cmd,pi.sh,piweb.sh,agent-dir.sh,README.md} "$K/"
+  cp "$HERE"/kit/defaults/*.json "$K/defaults/"
   (cd "$OUT" && rm -f pi-kit-local-windows.zip && zip -qr pi-kit-local-windows.zip pi-kit-local \
      && sha256sum pi-kit-local-windows.zip | tee pi-kit-local-windows.zip.sha256)
 else
@@ -75,8 +75,8 @@ else
 
   build_piweb linux pi-web
   echo "== 起動スクリプト・設定・README"
-  cp "$HERE"/kit/linux/{pi.sh,piweb.sh,README.md} "$K/"
-  cp "$HERE"/kit/agent/*.json "$K/agent/"
+  cp "$HERE"/kit/linux/{pi.sh,piweb.sh,agent-dir.sh,README.md} "$K/"
+  cp "$HERE"/kit/defaults/*.json "$K/defaults/"
   (cd "$OUT" && rm -f pi-kit-local-linux.tar.gz && tar -czf pi-kit-local-linux.tar.gz pi-kit-local \
      && sha256sum pi-kit-local-linux.tar.gz | tee pi-kit-local-linux.tar.gz.sha256)
 fi
