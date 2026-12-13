@@ -614,13 +614,17 @@ export default function (pi: ExtensionAPI) {
 		if (details?.isError) return { isError: true };
 	});
 
+	// pi-kit-local: 使える agent 名を説明に載せる。元の文だけだと、モデルが scope の "user" を agent 名と取り違えて毎回 1 回失敗した
+	const knownAgents = discoverAgents(process.cwd(), "user").agents.map((a) => a.name);
+
 	pi.registerTool({
 		name: "subagent",
 		label: "Subagent",
 		description: [
 			"Delegate tasks to specialized subagents with isolated context.",
+			`Available agents: ${knownAgents.length ? knownAgents.map((n) => `"${n}"`).join(", ") : "none"}.`,
 			"Modes: single (agent + task), parallel (tasks array), chain (sequential with {previous} placeholder).",
-			`Default agent scope is "user" (from ${path.join(getAgentDir(), "agents")}).`,
+			`Agents are loaded from ${path.join(getAgentDir(), "agents")} (agentScope "user", the default; "user" is a scope, not an agent name).`,
 			`To enable project-local agents in ${CONFIG_DIR_NAME}/agents, set agentScope: "both" (or "project").`,
 		].join(" "),
 		parameters: SubagentParams,

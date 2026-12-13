@@ -92,7 +92,7 @@ MSYS2 に慣れていれば、`/c/tools/pi-kit-local/piweb.sh` のように sh �
   - 画面の依存部品の版を `web/package-lock.json` で固定（元は bun 用のロックだけ）。
 - **起動スクリプト（Windows）：** 入口の `.cmd` は、同梱の bash で `.sh` を走らせるだけです。cmd は `.cmd` を OEM のコードページで読むので、英数字だけで書いています。パスは bash の組み込みの `pwd -W` で `C:/...` の形にして渡します（MinGit には `cygpath` がありません）。MinGit を PATH の先頭に置くのは `node.exe`・`pi-web.exe` に渡す分だけにして、MSYS2 から使ったときに 2 つの msys ランタイムが混ざらないようにしています。
 - **設定は Pi の既定の場所：** `PI_CODING_AGENT_DIR` は変えず、`~/.pi/agent` を使います（以前は一式の `agent/` に向けていましたが、Pi のヘルプはどこも `~/.pi/agent` で書いてあるため、ヘルプを読んだエージェントが別の場所の AGENTS.md や設定を直してしまいました）。置き場に無い設定ファイルだけ `defaults/` から写します（`agent-dir.sh`、下のフォルダも含む）。旧版の一式の `agent/` があれば、初回の起動で中身を写して `agent.migrated` に名前を変えます。
-- **サブエージェント拡張を最初から入れる：** Pi のヘルプと examples には subagent 拡張が載っていて、エージェントは「サブに任せて」と頼まれるとそれがある前提で呼び、無いと失敗します。そこで Pi 1.7.0 同梱の例（`examples/extensions/subagent` の `index.ts`・`agents.ts`、MIT）をそのまま `defaults/extensions/subagent/` に、作業役の定義を `defaults/agents/worker.md` に置きました。worker はモデルを指定せず（呼んだ側と同じ）、道具から subagent を外して入れ子にしません。ローカルの Qwen4-35B で、手本に合わせる書き換え 16 本が単独 9〜11 本 → 16 本になりました（bash から `pi -p` を呼ぶ形でも同じ）。小さいモデル（3B）では逆に下がりました。
+- **サブエージェント拡張を最初から入れる：** Pi のヘルプと examples には subagent 拡張が載っていて、エージェントは「サブに任せて」と頼まれるとそれがある前提で呼び、無いと失敗します。そこで Pi 1.7.0 同梱の例（`examples/extensions/subagent` の `index.ts`・`agents.ts`、MIT）を `defaults/extensions/subagent/` に、作業役の定義を `defaults/agents/worker.md` に置きました。worker はモデルを指定せず（呼んだ側と同じ）、道具から subagent を外して入れ子にしません。例から変えたのは `index.ts` のツールの説明文だけで、使える agent 名を載せました（元の説明では scope の "user" を agent 名と取り違え、毎回 1 度失敗していました）。ローカルの Qwen4-35B で、手本に合わせる書き換え 16 本が単独 9〜11 本 → 16 本になりました（bash から `pi -p` を呼ぶ形でも同じ）。小さいモデル（3B）では逆に下がりました。
 
 ## 版を上げるとき
 
