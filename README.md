@@ -4,12 +4,12 @@
 [Pi](https://github.com/earendil-works/pi)（pi-coding-agent）と、その Web UI の [pi-web](https://github.com/khangkontum/pi-web) を、
 設定ごとひとつのフォルダにまとめます。展開して起動スクリプトを実行するだけで使えます。設定は Pi の既定の場所（`~/.pi/agent`）に置くので、Pi のヘルプに書いてあるとおりに動きます。
 
-このリポジトリにあるのは**作り方（レシピ）だけ**です。`build-kit.sh` で一式を作ります（30 秒ほど）。
+このリポジトリにあるのは**作り方（レシピ）だけ**です。一式は [RECIPE.md](RECIPE.md) を読ませたエージェントに作らせます。
 
 ## 特徴
 
 - **Windows 10 1607（LTSB 2016）でも動く。** Pi の単体版 `pi.exe` は Bun 製で、Bun が Windows 10 1809 以降の ConPTY を要求するため 1607 では起動しません。この一式は Node.js 22 の持ち運び版で Pi を動かすので、古い Windows でも動きます。
-- **Web UI つき。** pi-web は Linux と macOS 版しか配られていないので、Windows でも動くように直したもの（[Mokkori-Tom/pi-web の windows ブランチ](https://github.com/Mokkori-Tom/pi-web/tree/windows)）を使います。
+- **Web UI つき。** pi-web は Linux と macOS 版しか配られていないので、Windows でも動くように直したフォーク（[Mokkori-Tom/pi-web](https://github.com/Mokkori-Tom/pi-web)）の最新リリースを使います。
 - **ゆるい・軽い。** Pi は道具が 4 つ（read・bash・edit・write）、承認なし、システムプロンプトは約 2,200 字。ローカル LLM でも長いプロンプトに押しつぶされません。
 - **画像も読める**（llama-server に `--mmproj` を付けたとき）。
 - **Windows はインストール不要。** bash は同梱の MinGit を使います。Git や Node.js を入れる必要はありません。
@@ -18,16 +18,9 @@
 
 ## 作り方
 
-Linux か WSL で：
-
-```sh
-git clone https://github.com/Mokkori-Tom/pi-kit-local.git && cd pi-kit-local
-./build-kit.sh windows     # → build/pi-kit-local-windows.zip（約 137MB）
-./build-kit.sh linux       # → build/pi-kit-local-linux.tar.gz
-```
-
-要るもの：bash、curl、unzip、zip、tar、sha256sum、npm、go、git。
-取ってくるもの（Node.js、Pi、MinGit）は公式のチェックサムで確かめ、Pi の依存部品の版は `kit/app-lock` で固定しています。同じ材料からは同じ一式ができます。
+Linux か WSL で、このリポジトリを clone して、エージェントに「RECIPE.md のとおりに一式を作って」と頼みます。
+材料（Pi・Node.js・MinGit・pi-web）はその時点の最新を取ってきて公式のチェックサムで確かめ、使った版は一式の `web/SOURCE.txt` に残ります。
+できるのは `build/pi-kit-local-windows.zip`（約 136MB）と `build/pi-kit-local-linux.tar.gz` です。
 
 ## 使い方
 
@@ -85,20 +78,14 @@ MSYS2 に慣れていれば、`/c/tools/pi-kit-local/piweb.sh` のように sh �
 ## 仕組み
 
 - **Windows で Node.js を使う理由：** `pi.exe`（Bun 製）は `ClosePseudoConsole` などの ConPTY の関数を直接読み込むので、1607 では起動の時点で止まります。Node.js 22 の `node.exe` と Pi の JavaScript は ConPTY を使いません。
-- **pi-web の変更（[pi-web-windows.patch](pi-web-windows.patch)）：**
-  - Unix だけの処理（プロセスグループ、`kill(-pgid)`、`sudo` での自己更新）を OS ごとのファイルに分けた。Windows では新しいプロセスグループで起動し、`taskkill /T /F` で子ごと止める。
-  - 端末の機能は Windows では「使えない」と返す。
-  - `-pi-arg`（何度でも指定できる）を足し、`-pi-bin node.exe -pi-arg cli.js` で Pi を起動できるようにした。
-  - 画面の依存部品の版を `web/package-lock.json` で固定（元は bun 用のロックだけ）。
+- **pi-web のフォーク：** Unix だけの処理を OS ごとに分け（Windows では新しいプロセスグループで起動し `taskkill /T /F` で子ごと止める）、端末の機能は Windows では「使えない」と返し、`-pi-arg` で `node.exe cli.js` の形で Pi を起動できるようにしています。ほかに Termux とスマホ表示の修正も入っています。
 - **起動スクリプト（Windows）：** 入口の `.cmd` は、同梱の bash で `.sh` を走らせるだけです。cmd は `.cmd` を OEM のコードページで読むので、英数字だけで書いています。パスは bash の組み込みの `pwd -W` で `C:/...` の形にして渡します（MinGit には `cygpath` がありません）。MinGit を PATH の先頭に置くのは `node.exe`・`pi-web.exe` に渡す分だけにして、MSYS2 から使ったときに 2 つの msys ランタイムが混ざらないようにしています。
 - **設定は Pi の既定の場所：** `PI_CODING_AGENT_DIR` は変えず、`~/.pi/agent` を使います（以前は一式の `agent/` に向けていましたが、Pi のヘルプはどこも `~/.pi/agent` で書いてあるため、ヘルプを読んだエージェントが別の場所の AGENTS.md や設定を直してしまいました）。置き場に無い設定ファイルだけ `defaults/` から写します（`agent-dir.sh`、下のフォルダも含む）。旧版の一式の `agent/` があれば、初回の起動で中身を写して `agent.migrated` に名前を変えます。
-- **サブエージェント拡張を最初から入れる：** Pi のヘルプと examples には subagent 拡張が載っていて、エージェントは「サブに任せて」と頼まれるとそれがある前提で呼び、無いと失敗します。そこで Pi 1.7.0 同梱の例（`examples/extensions/subagent` の `index.ts`・`agents.ts`、MIT）を `defaults/extensions/subagent/` に、作業役の定義を `defaults/agents/worker.md` に置きました。worker はモデルを指定せず（呼んだ側と同じ）、道具から subagent を外して入れ子にしません。例から変えたのは `index.ts` のツールの説明文だけで、使える agent 名を載せました（元の説明では scope の "user" を agent 名と取り違え、毎回 1 度失敗していました）。ローカルの Qwen4-35B で、手本に合わせる書き換え 16 本が単独 9〜11 本 → 16 本になりました（bash から `pi -p` を呼ぶ形でも同じ）。小さいモデル（3B）では逆に下がりました。
+- **サブエージェント拡張を最初から入れる：** Pi のヘルプと examples には subagent 拡張が載っていて、エージェントは「サブに任せて」と頼まれるとそれがある前提で呼び、無いと失敗します。そこで Pi 同梱の例（`examples/extensions/subagent` の `index.ts`・`agents.ts`、MIT）を `defaults/extensions/subagent/` に、作業役の定義を `defaults/agents/worker.md` に置きました。worker はモデルを指定せず（呼んだ側と同じ）、道具から subagent を外して入れ子にしません。例から変えたのは `index.ts` のツールの説明文だけで、使える agent 名を載せました（元の説明では scope の "user" を agent 名と取り違え、毎回 1 度失敗していました）。ローカルの Qwen4-35B で、手本に合わせる書き換え 16 本が単独 9〜11 本 → 16 本になりました（bash から `pi -p` を呼ぶ形でも同じ）。小さいモデル（3B）では逆に下がりました。
 
 ## 版を上げるとき
 
-- Node.js・MinGit：`build-kit.sh` の版とチェックサムを書き換えます。
-- Pi：一時フォルダで `npm install --ignore-scripts --omit=dev --os=win32 --cpu=x64 @earendil-works/pi-coding-agent@<版>` を実行し、できた `package.json` と `package-lock.json` を `kit/app-lock/` に置いて、`PI_V` を書き換えます。
-- pi-web：新しい版の上で windows ブランチを付け直し、`git diff <版> windows > pi-web-windows.patch` で作り直して `PIWEB_BASE` を書き換えます。
+作り直すだけです（レシピは常に最新を取ってきます）。Node.js を 22 系より上げるときと、Pi の subagent 拡張の例が変わったときの扱いは RECIPE.md の「制約」にあります。
 
 ## ライセンス
 
