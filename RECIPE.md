@@ -56,3 +56,15 @@ pi-kit-local/
    置き場に `defaults/` の中身（`extensions/subagent/`・`agents/worker.md` を含む）が写り、ツールに `subagent` が出る（接続先が無くてモデルの呼び出しが失敗するのは構わない）。
 4. Windows 版: 「できあがりの形」のファイルがそろい、`mingit/usr/bin/bash.exe`・`find.exe`・`cp.exe` がある。実機での起動は人が確かめる。
 5. 圧縮したファイルの SHA-256 を `.sha256` として横に置いた。
+
+## MSYS2 が入っている PC（任意。一式は変えない）
+
+Pi の bash を同梱の MinGit ではなく MSYS2 にするには、その PC の `%USERPROFILE%\.pi\agent\settings.json` に足す:
+
+```json
+"shellPath": "C:\\msys64\\usr\\bin\\bash.exe"
+```
+
+- Pi はこれを最優先する（Program Files の Git や PATH より先）。パスが無いと起動時にエラーになる。
+- `kit/defaults/settings.json` には入れない。MSYS2 の無い PC で Pi が起動しなくなる。
+- 未確認: `pi.sh` は node.exe に渡す PATH の先頭に MinGit を置くので、bash が MSYS2 でも `ls` などは MinGit のものが動く（msys ランタイムが 2 つ混ざる）。困ったら起動スクリプト側で直す。
