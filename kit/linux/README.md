@@ -17,7 +17,7 @@
 ## 中身
 - bin/    Pi（公式の Linux x64 版、MIT）
 - web/    pi-web（khangkontum/pi-web に Windows 対応の変更を当てたもの、MIT、LICENSE と NOTICE を同梱）
-- defaults/  設定の初期値（models.json、settings.json、サブエージェント拡張 extensions/subagent と作業役 agents/worker.md）。使う設定は Pi の既定の ~/.pi/agent にあり（どのフォルダでも読む AGENTS.md もここ）、無いものだけここから写す。
+- defaults/  設定の初期値（models.json、settings.json、サブエージェント拡張 extensions/subagent と作業役 agents/worker.md、圧縮で消えた原文を引き直す extensions/recall.ts）。使う設定は Pi の既定の ~/.pi/agent にあり（どのフォルダでも読む AGENTS.md もここ）、無いものだけここから写す。
 
 ## 注意
 - pi-web は認証が無い。待ち受けは 127.0.0.1 だけで、ほかの PC から使えるようにはしないこと。

@@ -24,7 +24,7 @@ MSYS2 に慣れていれば、MSYS2 のシェルから sh を直接走らせて�
 - node/   Node.js 22.23.5（node.exe だけ）。Bun 製の pi.exe は Windows 10 1809 以降の ConPTY が要り、1607 では起動しないので使わない。
 - app/    Pi（npm の @earendil-works/pi-coding-agent、MIT）。
 - web/    pi-web 0.4.2 を Windows 用に直して作ったもの（MIT、LICENSE と NOTICE を同梱）。画面から端末を開く機能は Windows では使えない。
-- defaults/  設定の初期値（models.json、settings.json、サブエージェント拡張 extensions/subagent と作業役 agents/worker.md）。使う設定は Pi の既定の %USERPROFILE%\.pi\agent にあり（どのフォルダでも読む AGENTS.md もここ）、無いものだけここから写す。
+- defaults/  設定の初期値（models.json、settings.json、サブエージェント拡張 extensions/subagent と作業役 agents/worker.md、圧縮で消えた原文を引き直す extensions/recall.ts）。使う設定は Pi の既定の %USERPROFILE%\.pi\agent にあり（どのフォルダでも読む AGENTS.md もここ）、無いものだけここから写す。
 - mingit/  MinGit（Git for Windows の最小版）。Pi が使う bash（usr/bin/bash.exe は sh.exe の写し）。MSYS2 が無い PC で起動スクリプトを走らせる bash にもなる。
   起動スクリプトは MinGit を PATH の先頭に置くのを node.exe に渡す分だけにしている（MSYS2 から使っても、2 つの msys ランタイムが混ざらないように）。
 
