@@ -5,6 +5,7 @@
 2. defaults/models.json の 2 か所を直す（初めて起動したときに ~/.pi/agent/ へ写される。起動した後に直すなら ~/.pi/agent/models.json）。
    - "baseUrl": "http://SERVER:PORT/v1" → 同じ PC の llama-server なら "http://127.0.0.1:8080/v1"
    - "contextWindow": 32768 → llama-server の -c を -np で割った値（-np 1 なら -c と同じ）
+   モデルの "id": "coder" を変えたら、settings.json の "defaultModel" も同じ名前にする（"local/名前" とつなげて書くと効かない。"defaultProvider" と分けて書く）。
    画像を読ませるなら llama-server に --mmproj を付ける（"input": ["text", "image"] は入れてある。
    --mmproj なしで画像を送るとエラーになるので、画像を使わないなら "input" を消す）。
 

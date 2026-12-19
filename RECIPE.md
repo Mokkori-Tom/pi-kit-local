@@ -19,10 +19,11 @@
 - **Node.js は 22 系。** Pi が `>=22.19` を要求し、1607 で動作を確かめたのが 22 系。上げるなら 1607 で起動を確かめてから。
 - **Windows 版の Pi は npm で Windows 向けに入れる**（`--os=win32 --cpu=x64 --omit=dev --ignore-scripts`）。インストール時のスクリプトは走らせない。Windows x64 以外のネイティブ部品（`@earendil-works/pi-tui/native` の darwin・linux・win32-arm64）は消してよい。
 - **MinGit を同梱し、`usr/bin/sh.exe` の写しを `usr/bin/bash.exe` として置く。** Pi は `bash.exe` を探すが、MinGit には `sh.exe`（中身は bash）しかない。
-- **pi-web はフォークを使う。** 本家は Linux と macOS 版しか無く、Windows 対応・Termux 対応・スマホ表示の修正はフォークにある。画面を埋め込むので `web/` で `npm ci` と `vite build` をしてから、`go test ./...` を通し、`GOARCH=amd64`、`GOOS` を windows か linux にして `./cmd/pi-web` をビルドする。`LICENSE` と `NOTICE` を同梱する。
+- **pi-web はフォークを使う。** 本家は Linux と macOS 版しか無く、Windows 対応・Termux 対応・スマホ表示の修正はフォークにある。画面を埋め込むので `web/` で `npm ci` と `vite build` をしてから、`go test ./...` を通し、`GOARCH=amd64`、`GOOS` を windows か linux にして `./cmd/pi-web` をビルドする。リリースに付いている実行ファイルを `checksums.txt` で照合して使ってもよい。`LICENSE` と `NOTICE` を同梱する。
 - **`kit/` の起動スクリプトは書き換えない。** フォルダの形は起動スクリプトが前提にしている（下の「できあがりの形」）。合わないときは起動スクリプトではなく、置き方を合わせる。
 - **`kit/defaults/` はフォルダごと `defaults/` に入れる。** 設定は Pi の既定の `~/.pi/agent` に置き、無いファイルだけ起動時に写す（`agent-dir.sh`）。置き場をずらすと、ヘルプを読んだエージェントが別の場所の設定を直してしまう。
 - **subagent 拡張は Pi の同梱例に合わせる。** `kit/defaults/extensions/subagent/` は Pi 同梱の `examples/extensions/subagent` の写しで、ツールの説明文に agent 名の一覧を足したところだけが違う（元の説明だと、モデルが scope の "user" を agent 名と取り違えて毎回 1 度失敗した）。Pi の版を上げて例が変わっていたら、新しい例に写し直し、この 1 か所を足し直す。
+- **`settings.json` の既定モデルは `"defaultProvider": "local"` と `"defaultModel": "coder"` に分けて書く。** `"defaultModel": "local/coder"` は効かず、ほかのモデルがあるとそちらが選ばれる。
 
 ## できあがりの形
 
@@ -57,6 +58,12 @@ pi-kit-local/
    同じ一式で `PIWEB_ARGS="-stt-url http://127.0.0.1:8125" piweb.sh -addr 127.0.0.1:<空きポート>` を起動し、そのポートの `/api/settings` が `"transcribe":true` を返す（引数と環境変数が pi-web に渡る）。
 4. Windows 版: 「できあがりの形」のファイルがそろい、`mingit/usr/bin/bash.exe`・`find.exe`・`cp.exe` がある。実機での起動は人が確かめる。
 5. 圧縮したファイルの SHA-256 を `.sha256` として横に置いた。
+
+## pi-web だけ新しくする（Windows の zip を作り直す）
+
+1. 新しいリリースの `pi-web_windows_amd64.exe` を `checksums.txt` で照合し、空のフォルダに `pi-kit-local/web/pi-web.exe` として置く。`LICENSE`・`NOTICE` は同じタグのもの、`SOURCE.txt` は今の zip から取り出して pi-web の行（タグとコミット）を直し、同じ `web/` に置く。
+2. 今の zip を新しい名前で写し、そのフォルダで `zip -X <写した zip の絶対パス> pi-kit-local/web/*`（同じ名前のものが置き換わる）。
+3. `unzip -t` と、中の `pi-web.exe` の SHA-256 を確かめ、`.sha256` を作り直す。
 
 ## MSYS2 が入っている PC（任意。一式は変えない）
 

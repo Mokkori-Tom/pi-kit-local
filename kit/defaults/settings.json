@@ -1,3 +1,4 @@
-{"defaultModel": "local/coder",
+{"defaultProvider": "local",
+ "defaultModel": "coder",
  "httpIdleTimeoutMs": 900000,
  "compaction": {"enabled": true, "reserveTokens": 16384, "keepRecentTokens": 20000}}
