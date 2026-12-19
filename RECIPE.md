@@ -54,6 +54,7 @@ pi-kit-local/
 2. `web/SOURCE.txt` に、使った材料の版・タグ・コミットを全部書いた（Pi、Node.js、MinGit、pi-web のタグとコミット、このリポジトリのコミット）。
 3. Linux 版: 空の置き場（`PI_CODING_AGENT_DIR` に空のフォルダ）で `pi.sh -p --no-session --mode json "hi"` を走らせ、
    置き場に `defaults/` の中身（`extensions/subagent/`・`extensions/recall.ts`・`agents/worker.md` を含む）が写り、ツールに `subagent` と `recall` が出る（接続先が無くてモデルの呼び出しが失敗するのは構わない）。
+   同じ一式で `PIWEB_ARGS="-stt-url http://127.0.0.1:8125" piweb.sh -addr 127.0.0.1:<空きポート>` を起動し、そのポートの `/api/settings` が `"transcribe":true` を返す（引数と環境変数が pi-web に渡る）。
 4. Windows 版: 「できあがりの形」のファイルがそろい、`mingit/usr/bin/bash.exe`・`find.exe`・`cp.exe` がある。実機での起動は人が確かめる。
 5. 圧縮したファイルの SHA-256 を `.sha256` として横に置いた。
 

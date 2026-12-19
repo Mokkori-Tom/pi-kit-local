@@ -15,6 +15,7 @@
   → http://127.0.0.1:9999 が開く。ダブルクリックしたときの作業フォルダは一式のフォルダなので、画面で作業フォルダを選び直す。止めるときは窓で Ctrl+C。
 - 端末で使う:      コマンドプロンプトで作業フォルダから  C:\tools\pi-kit-local\pi.cmd   （cmd の窓なら winpty は要らない）
 - 1 回だけ依頼:    pi.cmd -p "依頼"   （続きは  pi.cmd -c -p "続きの依頼"）
+- pi-web にフラグを足す: piweb.cmd の引数か環境変数 PIWEB_ARGS（空白区切り）。例  piweb.cmd -stt-url http://127.0.0.1:8125（音声入力）
 
 MSYS2 に慣れていれば、MSYS2 のシェルから sh を直接走らせてもよい（端末で対話的に使うなら winpty が要る）。
 - /c/tools/pi-kit-local/piweb.sh 、 /c/tools/pi-kit-local/pi.sh（mintty では winpty が自動で挟まる）
@@ -29,4 +30,4 @@ MSYS2 に慣れていれば、MSYS2 のシェルから sh を直接走らせて�
   起動スクリプトは MinGit を PATH の先頭に置くのを node.exe に渡す分だけにしている（MSYS2 から使っても、2 つの msys ランタイムが混ざらないように）。
 
 ## 注意
-- pi-web は認証が無い。待ち受けは 127.0.0.1 だけで、ほかの PC から使えるようにはしないこと。
+- pi-web は認証が無い。待ち受けは 127.0.0.1 だけで、ほかの PC から使えるようにはしないこと（足すフラグで -addr を変えない）。

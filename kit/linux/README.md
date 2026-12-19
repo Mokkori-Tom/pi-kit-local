@@ -12,6 +12,7 @@
 - ブラウザで使う:  ~/pi-kit-local/piweb.sh   → http://127.0.0.1:9999（xdg-open があれば開く）。止めるときは Ctrl+C。
 - 端末で使う:      ~/pi-kit-local/pi.sh
 - 1 回だけ依頼:    ~/pi-kit-local/pi.sh -p "依頼"   （続きは  pi.sh -c -p "続きの依頼"）
+- pi-web にフラグを足す: piweb.sh の引数か環境変数 PIWEB_ARGS（空白区切り）。例  piweb.sh -stt-url http://127.0.0.1:8125（音声入力）
 - 会話の記録は ~/.pi/agent/sessions。ブラウザと端末で同じ会話を行き来できる。
 
 ## 中身
@@ -20,4 +21,4 @@
 - defaults/  設定の初期値（models.json、settings.json、サブエージェント拡張 extensions/subagent と作業役 agents/worker.md、圧縮で消えた原文を引き直す extensions/recall.ts）。使う設定は Pi の既定の ~/.pi/agent にあり（どのフォルダでも読む AGENTS.md もここ）、無いものだけここから写す。
 
 ## 注意
-- pi-web は認証が無い。待ち受けは 127.0.0.1 だけで、ほかの PC から使えるようにはしないこと。
+- pi-web は認証が無い。待ち受けは 127.0.0.1 だけで、ほかの PC から使えるようにはしないこと（足すフラグで -addr を変えない）。
